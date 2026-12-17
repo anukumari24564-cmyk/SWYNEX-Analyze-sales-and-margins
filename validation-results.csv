@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"net_sales=200, gross_profit=80, margin=0.4, return_rate=0.5","net_sales=200, gross_profit=80, margin=0.4, return_rate=0.5",PASS,"Synthetic: one sold row, one returned row"
+T02,Missing or empty input,"net_sales=0, margin=N/A, return_rate=1","net_sales=0, margin=N/A, return_rate=1",PASS,"Synthetic: all rows returned, so net sales is zero"
+T03,Constraint violation,valid rows=0,valid rows=0,PASS,Synthetic row with no unit_price must be excluded
+T04,Total reconciles to raw data,net_sales=699180,net_sales=699180,PASS,Independent sum vs sum of month/region/category rows
